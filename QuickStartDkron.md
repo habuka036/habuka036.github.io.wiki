@@ -66,4 +66,47 @@ core@batch3 ~ $ etcd2 --name batch3 --initial-advertise-peer-urls http://10.64.3
 ## dkron 環境
 
 * まずバイナリを[ダウンロード](https://github.com/victorcoder/dkron/releases)します。
+* ダウンロードしたファイルを展開します。
 
+```bash
+$ tar -xzvf dkron_0.9.6_linux_amd64.tar.gz 
+dkron_0.9.6_linux_amd64/dkron-processor-syslog
+dkron_0.9.6_linux_amd64/dkron-processor-files
+dkron_0.9.6_linux_amd64/dkron-processor-log
+dkron_0.9.6_linux_amd64/dkron
+dkron_0.9.6_linux_amd64/README.md
+dkron_0.9.6_linux_amd64/LICENSE
+$ cd dkron_0.9.6_linux_amd64
+$ mkdir -p config           
+```
+
+* 以下の設定ファイルを config/dkron.json として配置します。
+
+```json
+{
+  "backend": "etcd",
+  "backend_machine": "127.0.0.1:2379",
+  "server": false,
+  "debug": false,
+  "tags": {
+    "role": "web",
+    "datacenter": "east"
+  },
+  "keyspace": "dkron",
+  "encrypt": "a-valid-key-generated-with-dkron-keygen",
+  "join": [
+    "10.64.35.1",
+    "10.64.35.3",
+    "10.64.35.5"
+  ],
+  "webhook_url": "https://hooks.slack.com/services/XXXXXX/XXXXXXX/XXXXXXXXXXXXXXXXXXXX",
+  "webhook_payload": "payload={\"text\": \"{{.Report}}\", \"channel\": \"#batch\"}",
+  "webhook_headers": "Content-Type:application/x-www-form-urlencoded",
+  "mail_host": "mx1.habuka.jp",
+  "mail_port": 25,
+  "mail_username": "dkron",
+  "mail_password": "jka^fo4iej@vw32eo",
+  "mail_from": "dkron@habuka.jp",
+  "mail_subject_prefix": "[Dkron]"
+}
+```
