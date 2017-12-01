@@ -7,7 +7,7 @@
 
 # drone.io
 
-drone.io については一日目の [@ashphy]https://twitter.com/ashphy) さんのエントリー [drone.io で作る自分だけのCD環境](http://ashphy.hateblo.jp/entry/drone-introduction) を見てください。
+drone.io については一日目の [@ashphy](https://twitter.com/ashphy) さんのエントリー [drone.io で作る自分だけのCD環境](http://ashphy.hateblo.jp/entry/drone-introduction) を見てください。
 
 で、今日はこの drone.io 環境を docker を使わずに用意するっていう話です。
 
