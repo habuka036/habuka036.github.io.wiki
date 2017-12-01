@@ -21,8 +21,49 @@ Dkron を動かすためにはデータストアとして KVS を動かしてお
 あ、ちなみに今回 Dkron を動かす環境は packet 上に CoreOS 3台立てました。こんな感じで。
 ![3台](https://user-images.githubusercontent.com/369315/33471264-d925c08a-d6af-11e7-8088-f6961564c8b0.png)
 
+| ホスト名 | Private IP |
+|--------|------------|
+| batch1 | 10.64.35.1 |
+| batch2 | 10.64.35.3 |
+| batch3 | 10.64.35.5 |
 
+OpenVDC って書いてありますが、このエントリーでは気にしないでくださいwww
 
 ## etcd 環境
+
+今回 CoreOS を使ってるので、etcd はもうインストール済み。なので、起動だけ。
+
+```bash
+$ etcd2 --name batch1 --initial-advertise-peer-urls http://10.64.35.1:2380 \
+> --listen-peer-urls http://10.64.35.1:2380 \
+> --listen-client-urls http://10.64.35.1:2379,http://127.0.0.1:2379 \
+> --advertise-client-urls http://10.64.35.1:2379 \
+> --initial-cluster-token etcd-cluster-1 \
+> --initial-cluster batch1=http://10.64.35.1:2380,batch2=http://10.64.35.1:2380,batch3=http://10.64.35.1:2380 \
+> --initial-cluster-state new
+```
+
+```bash
+core@batch2 ~ $ etcd2 --name batch2 --initial-advertise-peer-urls http://10.64.35.3:2380 \
+> --listen-peer-urls http://10.64.35.3:2380 \
+> --listen-client-urls http://10.64.35.3:2379,http://127.0.0.1:2379 \
+> --advertise-client-urls http://10.64.35.3:2379 \
+> --initial-cluster-token etcd-cluster-1 \
+> --initial-cluster batch1=http://10.64.35.1:2380,batch2=http://10.64.35.3:2380,batch3=http://10.64.35.5:2380 \
+> --initial-cluster-state new &
+```
+
+```bash
+core@batch3 ~ $ etcd2 --name batch3 --initial-advertise-peer-urls http://10.64.35.5:2380 \
+> --listen-peer-urls http://10.64.35.5:2380 \
+> --listen-client-urls http://10.64.35.5:2379,http://127.0.0.1:2379 \
+> --advertise-client-urls http://10.64.35.5:2379 \
+> --initial-cluster-token etcd-cluster-1 \
+> --initial-cluster batch1=http://10.64.35.1:2380,batch2=http://10.64.35.3:2380,batch3=http://10.64.35.5:2380 \
+> --initial-cluster-state new &
+```
+
+## dkron 環境
+
 * まずバイナリを[ダウンロード](https://github.com/victorcoder/dkron/releases)します。
 
