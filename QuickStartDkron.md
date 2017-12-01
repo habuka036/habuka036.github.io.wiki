@@ -10,3 +10,19 @@
 
 あ、言い忘れました。このエントリーは [鰻 Advent Calendar 2017](https://adventar.org/calendars/2628) の一日目のエントリーになります。そう、鰻のためのアドカレなのに技術の話をするという、「お前こそ病院に行けよ」っていう話です。 ✌(´◓q◔｀)✌
 
+---
+
+# 環境を作ってみる
+
+ドキュメントでお勧めしている方法は apt リポジトリを使用する方法ですが、OS およびディストリビューションがある程度絞られてしまうため、一般的？なほうを試します。
+
+Dkron を動かすためにはデータストアとして KVS を動かしておく必要があり、サポートしている KVS は etcd, Consul, Zookeeper だそうです。別の日のエントリーで Consul について触れようと思うので、今日は etcd を使うことにします。
+
+あ、ちなみに今回 Dkron を動かす環境は packet 上に CoreOS 3台立てました。こんな感じで。
+![3台](https://user-images.githubusercontent.com/369315/33471264-d925c08a-d6af-11e7-8088-f6961564c8b0.png)
+
+
+
+## etcd 環境
+* まずバイナリを[ダウンロード](https://github.com/victorcoder/dkron/releases)します。
+
