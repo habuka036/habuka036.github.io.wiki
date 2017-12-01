@@ -79,6 +79,11 @@ dkron_0.9.6_linux_amd64/LICENSE
 $ cd dkron_0.9.6_linux_amd64
 $ mkdir -p config           
 ```
+* 以下のコマンドを実行して Baes64 で暗号化された鍵を生成します。
+
+```bash
+$ ./dkron keygen
+```
 
 * 以下の設定ファイルを config/dkron.json として配置します。
 
@@ -93,7 +98,7 @@ $ mkdir -p config
     "datacenter": "east"
   },
   "keyspace": "dkron",
-  "encrypt": "a-valid-key-generated-with-dkron-keygen",
+  "encrypt": "前述で生成した鍵",
   "join": [
     "10.64.35.1",
     "10.64.35.3",
@@ -110,3 +115,13 @@ $ mkdir -p config
   "mail_subject_prefix": "[Dkron]"
 }
 ```
+
+* そして起動します
+
+```bash
+$ ./dkron agent -server
+```
+
+* Dkron のダッシュボード(:8080ポート)にアクセスし以下の画面が表示されれば成功です。
+
+![Dkron のダッシュボード](https://user-images.githubusercontent.com/369315/33474978-fd6f9294-d6bf-11e7-9c6f-58ee49e154d1.png)
