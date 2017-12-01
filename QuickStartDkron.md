@@ -125,3 +125,7 @@ $ ./dkron agent -server
 * Dkron のダッシュボード(:8080ポート)にアクセスし以下の画面が表示されれば成功です。
 
 ![Dkron のダッシュボード](https://user-images.githubusercontent.com/369315/33474978-fd6f9294-d6bf-11e7-9c6f-58ee49e154d1.png)
+
+---
+
+続きは別の日の [鰻 Advent Calendar 2017](https://adventar.org/calendars/2628) にて書きます。
