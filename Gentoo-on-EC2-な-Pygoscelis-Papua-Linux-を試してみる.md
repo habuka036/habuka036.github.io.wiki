@@ -112,4 +112,6 @@ This system is not affected by any of the listed GLSAs
 ```bash
 ip-172-31-28-94 /home/ec2-user # USE="X" emerge xfce4-meta x2goserver
 ```
+…とやってからもう9時間以上経ちますが、全然終わりません。やっぱり t2.micro ではスペックが低すぎて時間かかりすぎました…orz
 
+ビルドが終わったらまた更新します ><。
