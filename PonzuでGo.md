@@ -25,3 +25,7 @@ package github.com/ponzu-cms/ponzu/cmd/ponzu/vendor/golang.org/x/crypto/autocert
 	/home/osamu/go/src/golang.org/x/crypto/acme (from $GOPATH)
 
 ```
+
+```bash
+$ go get -u github.com/google/acme
+```
